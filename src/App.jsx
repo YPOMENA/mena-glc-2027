@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 
 // Self-contained React dashboard. No packages other than React are required.
-// Bangkok source: 23 November 2026. Personal email/address columns are excluded.
+// Complete Bangkok and San Diego snapshots: 30 November 2026. Bangkok history: 23 November 2026. Contact details are excluded.
 // Applicability follows the reference app plus user-confirmed UAE MEO; Nuha Abujaber is confirmed MO.
 const SEED = {
   "rows": [
@@ -3568,6 +3568,789 @@ const SEED = {
   }
 };
 
+const NOVEMBER_30 = [
+  [
+    "Bangkok",
+    "BKK_30 NOV.xlsx",
+    [
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Albahar",
+        "First Name": "Hisham",
+        "Nickname": "Hisham",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/05/2026 12:16"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "almheiri",
+        "First Name": "sheikha",
+        "Nickname": "Sheikha",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/13/2026 8:31"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Ashadawi",
+        "First Name": "Budoor",
+        "Nickname": "Budoor",
+        "Primary Chapter": "YPO Khaleej Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/21/2026 6:02"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Bakalov",
+        "First Name": "Tanya",
+        "Nickname": "Tanya",
+        "Primary Chapter": "YPO MENA Gulf Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/08/2026 8:36"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Boukather",
+        "First Name": "Anthony",
+        "Nickname": "Anthony",
+        "Primary Chapter": "YPO Emirates Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 16:14"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Boukris",
+        "First Name": "Stéphane",
+        "Nickname": "Stéphane Boukris",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/02/2026 4:10"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Crown",
+        "First Name": "Maximilian",
+        "Nickname": "Max",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/26/2026 2:42"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Elkhereiji",
+        "First Name": "Hisham",
+        "Nickname": "Hisham",
+        "Primary Chapter": "YPO Saudi",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/26/2026 5:18"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Mohamed Ali",
+        "First Name": "Mohiuddin",
+        "Nickname": "Mohiuddin",
+        "Primary Chapter": "YPO Oman Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/14/2026 14:56"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Pragjee",
+        "First Name": "Akheel",
+        "Nickname": "Akheel",
+        "Primary Chapter": "YPO Olive MENA Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 22:53"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Shamil",
+        "First Name": "Musamer",
+        "Nickname": "Musamer",
+        "Primary Chapter": "YPO Iraq Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/21/2026 3:47"
+      },
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Shewakramani",
+        "First Name": "Nitesh",
+        "Nickname": "Nitesh",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Assistant Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/20/2026 2:49"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Amorim",
+        "First Name": "Jose",
+        "Nickname": "Jose",
+        "Primary Chapter": "YPO Oman Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/24/2026 4:09"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Asghar Ali",
+        "First Name": "Saad",
+        "Nickname": "Saad",
+        "Primary Chapter": "YPO Bahrain Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/03/2026 7:18"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Ataya",
+        "First Name": "Mona",
+        "Nickname": "Mona",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/20/2026 1:51"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Daouk",
+        "First Name": "Tarek",
+        "Nickname": "Tarek",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/02/2026 1:58"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "de Jaroueh",
+        "First Name": "Fadi",
+        "Nickname": "Fadi",
+        "Primary Chapter": "YPO Levant Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/17/2026 7:22"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Gasgous",
+        "First Name": "Munaf",
+        "Nickname": "Munaf",
+        "Primary Chapter": "YPO Iraq Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 11:12"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Hakeem",
+        "First Name": "Loai",
+        "Nickname": "Loai",
+        "Primary Chapter": "YPO Gold Saudi",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Gold",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/30/2026 7:06"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Haq",
+        "First Name": "Emad",
+        "Nickname": "Emad",
+        "Primary Chapter": "YPO MENA Gulf Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/20/2026 3:40"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Ktari",
+        "First Name": "Tahar",
+        "Nickname": "Tahar",
+        "Primary Chapter": "YPO Tunisia Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 9:55"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Mustafa",
+        "First Name": "Muhammad",
+        "Nickname": "Muhammad",
+        "Primary Chapter": "YPO Capital Pakistan Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/02/2026 11:34"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Pietrek",
+        "First Name": "Sascha",
+        "Nickname": "Sascha",
+        "Primary Chapter": "YPO Emirates Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 23:13"
+      },
+      {
+        "Registration Type": "Chapter Chair",
+        "Last Name": "Usvat",
+        "First Name": "Adriana",
+        "Nickname": "Adriana",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Chair Workshop - Integrated",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 13:34"
+      },
+      {
+        "Registration Type": "Chapter Family Officer",
+        "Last Name": "Dsouza",
+        "First Name": "Vanessa",
+        "Nickname": "Vanessa",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Spouse/Partner w/Events access",
+        "Admission Item": "Chapter Family Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/30/2026 4:45"
+      },
+      {
+        "Registration Type": "Chapter Forum Officer",
+        "Last Name": "Cherfan",
+        "First Name": "Adib",
+        "Nickname": "Eddy",
+        "Primary Chapter": "YPO Lebanon",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Forum Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 17:14"
+      },
+      {
+        "Registration Type": "Chapter Forum Officer",
+        "Last Name": "Dadabai",
+        "First Name": "Hatim",
+        "Nickname": "Hatim",
+        "Primary Chapter": "YPO Bahrain Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Advanced Forum Officer Workshop",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/23/2026 4:05"
+      },
+      {
+        "Registration Type": "Chapter Forum Officer",
+        "Last Name": "Pagarani",
+        "First Name": "Elena",
+        "Nickname": "Elena",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Forum Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/06/2026 7:35"
+      },
+      {
+        "Registration Type": "Chapter Forum Officer",
+        "Last Name": "Sampat",
+        "First Name": "Amit",
+        "Nickname": "Amit",
+        "Primary Chapter": "YPO Oman Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Advanced Forum Officer Workshop",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/03/2026 2:26"
+      },
+      {
+        "Registration Type": "Chapter Forum Officer",
+        "Last Name": "Soltysinska",
+        "First Name": "Barbara",
+        "Nickname": "Barbara Soltysinska",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Forum Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/21/2026 3:57"
+      },
+      {
+        "Registration Type": "Chapter Learning Officer",
+        "Last Name": "Aggarwal",
+        "First Name": "Suneel",
+        "Nickname": "Suneel",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 13:30"
+      },
+      {
+        "Registration Type": "Chapter Learning Officer",
+        "Last Name": "Dhamani",
+        "First Name": "Manish",
+        "Nickname": "Manish",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Learning Officer - Fast Track Workshop",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/25/2026 2:44"
+      },
+      {
+        "Registration Type": "Chapter Learning Officer",
+        "Last Name": "Gandhi",
+        "First Name": "Vandana",
+        "Nickname": "Vandana",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 10:11"
+      },
+      {
+        "Registration Type": "Chapter Learning Officer",
+        "Last Name": "Khan",
+        "First Name": "Muhammad Athar",
+        "Nickname": "Athar Khan",
+        "Primary Chapter": "YPO Capital Pakistan Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/10/2026 4:38"
+      },
+      {
+        "Registration Type": "Chapter Learning Officer",
+        "Last Name": "Laghrari",
+        "First Name": "Mohamed",
+        "Nickname": "Mohamed",
+        "Primary Chapter": "YPO Morocco Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Learning Officer - Fast Track Workshop",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 11:42"
+      },
+      {
+        "Registration Type": "Chapter Learning Officer",
+        "Last Name": "Shroff",
+        "First Name": "Vikram",
+        "Nickname": "Vikram",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Learning Officer - Fast Track Workshop",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 11:12"
+      },
+      {
+        "Registration Type": "Chapter Learning Officer",
+        "Last Name": "Sumar",
+        "First Name": "Shayan",
+        "Nickname": "Shayan",
+        "Primary Chapter": "YPO Oman Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/02/2026 7:05"
+      },
+      {
+        "Registration Type": "Chapter Member Engagement Officer",
+        "Last Name": "Kachwala",
+        "First Name": "Firoz",
+        "Nickname": "Firoz",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Member Engagement Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/26/2026 6:28"
+      },
+      {
+        "Registration Type": "Chapter Member Engagement Officer",
+        "Last Name": "Ududec",
+        "First Name": "Isabela",
+        "Nickname": "Isabela",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Member Engagement Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/03/2026 3:32"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Abdallah",
+        "First Name": "Hussein",
+        "Nickname": "Hussein",
+        "Primary Chapter": "YPO Qatar Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/22/2026 10:45"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Al Harthy",
+        "First Name": "Mohamed",
+        "Nickname": "Mohamed",
+        "Primary Chapter": "YPO Oman Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 14:24"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Al Thani",
+        "First Name": "Mohammed",
+        "Nickname": "Moe",
+        "Primary Chapter": "YPO Khaleej Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/17/2026 7:14"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Alsahsah",
+        "First Name": "Tala",
+        "Nickname": "Tala",
+        "Primary Chapter": "YPO Saudi",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 9:34"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Gopinath Nair",
+        "First Name": "Rahul",
+        "Nickname": "Rahul",
+        "Primary Chapter": "YPO Emirates Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 14:26"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "GULENC",
+        "First Name": "TUNA",
+        "Nickname": "TUNA",
+        "Primary Chapter": "YPO UAE Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/03/2026 1:24"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Malik",
+        "First Name": "Shahzad",
+        "Nickname": "Shahzad",
+        "Primary Chapter": "YPO Indus Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/03/2026 14:12"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Midani",
+        "First Name": "Zaid",
+        "Nickname": "Zaid",
+        "Primary Chapter": "YPO Levant Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 23:31"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Qureshi",
+        "First Name": "Inam",
+        "Nickname": "Inam",
+        "Primary Chapter": "YPO MENA Gulf Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/02/2026 2:45"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Sahni",
+        "First Name": "Harvinder",
+        "Nickname": "Harvinder",
+        "Primary Chapter": "YPO Kuwait Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 15:54"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Shahid Ansari",
+        "First Name": "Bilal",
+        "Nickname": "Bilal",
+        "Primary Chapter": "YPO Capital Pakistan Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/15/2026 1:33"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Stojanovic",
+        "First Name": "Milos",
+        "Nickname": "Milos",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/05/2026 1:53"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Viswanathan",
+        "First Name": "Kami",
+        "Nickname": "Kami",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Chapter Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/21/2026 0:50"
+      },
+      {
+        "Registration Type": "Chapter Spouse Forum Officer",
+        "Last Name": "Nouhra",
+        "First Name": "Roy",
+        "Nickname": "Roy",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Spouse/Partner w/Events access",
+        "Admission Item": "Chapter Spouse Forum Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/30/2026 7:23"
+      },
+      {
+        "Registration Type": "Dual Role Officer",
+        "Last Name": "Abujaber",
+        "First Name": "Nuha",
+        "Nickname": "Nu",
+        "Primary Chapter": "YPO Jordan Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Dual Officer Registration",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 14:50"
+      },
+      {
+        "Registration Type": "Regional Chair",
+        "Last Name": "Abudawood",
+        "First Name": "Sarah",
+        "Nickname": "Sarah",
+        "Primary Chapter": "YPO Khaleej Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Regional Chair",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 11:49"
+      },
+      {
+        "Registration Type": "Regional Chair",
+        "Last Name": "Chabtini",
+        "First Name": "Elias",
+        "Nickname": "Elias",
+        "Primary Chapter": "YPO Emirates Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Regional Chair",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/02/2026 8:09"
+      },
+      {
+        "Registration Type": "Regional Learning Officer",
+        "Last Name": "Al Bassam",
+        "First Name": "Abdulaziz",
+        "Nickname": "Abdulaziz",
+        "Primary Chapter": "YPO Saudi",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Regional Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 14:31"
+      },
+      {
+        "Registration Type": "Regional Learning Officer",
+        "Last Name": "Barajakly",
+        "First Name": "Rashad",
+        "Nickname": "Rashad",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Regional Learning Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 1:41"
+      },
+      {
+        "Registration Type": "Regional Member Engagement Officer",
+        "Last Name": "El Jamali",
+        "First Name": "Yacine",
+        "Nickname": "Yas",
+        "Primary Chapter": "YPO Morocco Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Regional Member Engagement Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/15/2026 8:55"
+      },
+      {
+        "Registration Type": "Regional Membership Officer",
+        "Last Name": "Dagher Hayeck",
+        "First Name": "Dayala",
+        "Nickname": "Dayala",
+        "Primary Chapter": "YPO Lebanon",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Admission Item": "Regional Membership Officer",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 1:52"
+      }
+    ]
+  ],
+  [
+    "San Diego",
+    "SD_30 NOV.xlsx",
+    [
+      {
+        "Registration Type": "Chapter Assistant Learning Officer",
+        "Last Name": "Malik",
+        "First Name": "Muddassar",
+        "Primary Chapter": "YPO Gold Pakistan",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 12:20"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Chereddi",
+        "First Name": "Hari",
+        "Primary Chapter": "YPO MENA Gulf Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/25/2026 10:02"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Hamade",
+        "First Name": "Mohamad",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/05/2026 17:49"
+      },
+      {
+        "Registration Type": "Chapter Membership Officer",
+        "Last Name": "Lakhani",
+        "First Name": "Owais",
+        "Primary Chapter": "YPO Pakistan",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/02/2026 0:49"
+      },
+      {
+        "Registration Type": "Community Chair",
+        "Last Name": "Qureshi",
+        "First Name": "Inam",
+        "Primary Chapter": "YPO MENA Gulf Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/25/2026 9:13"
+      },
+      {
+        "Registration Type": "Network Engagement Officer",
+        "Last Name": "Gill",
+        "First Name": "Rajan",
+        "Primary Chapter": "YPO MENA One Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/09/2026 21:31"
+      },
+      {
+        "Registration Type": "Network Engagement Officer",
+        "Last Name": "Haddad Abou Khater",
+        "First Name": "Cynthia",
+        "Primary Chapter": "YPO Lebanon",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/09/2026 8:03"
+      },
+      {
+        "Registration Type": "Network Engagement Officer",
+        "Last Name": "Handa",
+        "First Name": "Kavit",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/13/2026 3:41"
+      },
+      {
+        "Registration Type": "Network Learning Officer",
+        "Last Name": "Hiranandani",
+        "First Name": "Girish",
+        "Primary Chapter": "YPO MENA One Regional Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/01/2026 12:11"
+      },
+      {
+        "Registration Type": "Network Learning Officer",
+        "Last Name": "Troy",
+        "First Name": "Karin",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Spouse/Partner w/Events access",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/20/2026 2:09"
+      },
+      {
+        "Registration Type": "Workshop Delivery Team",
+        "Last Name": "Dewji",
+        "First Name": "Salim",
+        "Primary Chapter": "YPO Dubai Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/04/2026 12:38"
+      },
+      {
+        "Registration Type": "Workshop Delivery Team",
+        "Last Name": "Hadi",
+        "First Name": "Shamsh",
+        "Primary Chapter": "YPO Dubai Downtown Integrated",
+        "Primary Region": "Middle East/North Africa",
+        "Contact Type": "Member",
+        "Last Registration Date (GMT-05:00) Eastern [US & Canada]": "11/09/2026 8:53"
+      }
+    ]
+  ]
+];
+
 const DASHBOARD_CSS = ":root{--navy:#002f6c;--ink:#172d4c;--muted:#64748b;--line:#e2e8f0;--green:#237744;--pale:#f4f6fb}*{box-sizing:border-box}body{margin:0;background:var(--pale);font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #38a6de;outline-offset:3px}header{background:var(--navy);color:white;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}header img{width:132px;height:47px;object-fit:contain;background:white;border-radius:4px;padding:4px}header h1{font-size:25px;letter-spacing:-.5px;margin:2px 0 7px}header p{color:#c2d2e6;font-size:12px;margin:0}.eyebrow{text-transform:uppercase;font-size:10px;letter-spacing:2px;font-weight:bold;color:#97badd}main{max-width:1600px;margin:auto;padding:26px 32px}h2{font-size:19px;margin:0 0 7px}p{line-height:1.6}.muted{color:var(--muted);font-size:12px}.topline,.tools,.tabs,.legend,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.topline{justify-content:space-between;margin-bottom:20px}.btn{border:1px solid #ccd6e3;border-radius:6px;background:white;color:var(--navy);font-weight:600;padding:9px 13px;font-size:12px}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn:hover{filter:brightness(.96)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:9px;padding:18px 20px;border-top:3px solid var(--navy)}.stat strong{display:block;font-size:31px;margin:10px 0 6px}.stat small{font-size:11px;color:var(--muted)}.stat label{font-weight:bold;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:var(--muted)}.notice{background:#eaf1fa;border-left:3px solid var(--navy);padding:11px 15px;border-radius:4px;font-size:12px;line-height:1.6;margin:12px 0}.notice.amber{background:#fff7e6;border-color:#c78922;color:#755116}.filters{display:grid;grid-template-columns:1.4fr 1.3fr 1fr 1fr 1.2fr 1fr auto;gap:10px;background:white;border:1px solid var(--line);border-radius:9px;padding:16px;margin:20px 0}.filters label,.form label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}input,select{min-width:0;width:100%;border:1px solid #ced8e6;background:white;color:var(--ink);padding:9px;border-radius:5px;font-size:12px}.filters button{align-self:end}.tabs{border-bottom:1px solid #d4deeb;gap:6px;margin-top:22px}.tab{background:none;border:0;border-bottom:3px solid transparent;padding:15px 17px;color:var(--muted);font-weight:bold;font-size:12px}.tab.active{border-bottom-color:var(--navy);color:var(--navy)}.panel{background:white;border:1px solid var(--line);border-radius:0 0 9px 9px;padding:22px;margin-bottom:18px}.panelhead{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:18px}.tablewrap{overflow:auto;max-height:68vh;border-radius:6px;border:1px solid var(--line)}table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}th{background:var(--navy);color:white;text-align:left;padding:13px 12px;position:sticky;top:0;z-index:2;font-size:11px;white-space:nowrap}th button{background:none;color:inherit;border:0;padding:0;font:inherit;cursor:pointer}td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr:nth-child(even){background:#f8fafd}tbody tr:hover{background:#edf3fb}.chapter{background:var(--navy);color:white;position:sticky;left:0;min-width:252px;z-index:1;font-weight:bold;border-bottom:1px solid #244c80}.chapter small{display:block;color:#b8cce3;font-size:10px;margin-top:5px;font-weight:normal}.center{text-align:center}.chip{display:inline-block;font-size:10px;font-weight:bold;border-radius:4px;padding:6px 8px;border:0;white-space:nowrap}.registered{background:#e1f3e6;color:#216c3b}.unregistered{background:#fce9ec;color:#a6374b}.pending{background:#fff0ce;color:#885d05}.na{background:#e8edf4;color:#738096}.cellbtn{border:0;background:none;padding:0;color:inherit;width:100%}.officer{display:block;font-size:10px;color:#52677d;margin-top:5px;max-width:150px;white-space:normal}.coverage{min-width:95px}.bar{height:4px;background:#e4eaf3;border-radius:4px;margin-top:7px;overflow:hidden}.bar i{display:block;background:#368458;height:100%}.legend{font-size:11px;margin-top:16px;gap:18px}.empty{padding:35px;text-align:center;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rolecard{border:1px solid var(--line);border-radius:7px;padding:18px}.rolecard h3{margin:0 0 14px;font-size:14px}.rolecard .rate{font-size:26px;color:var(--navy);font-weight:bold}.rolecard details{font-size:12px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.rolecard summary{cursor:pointer;line-height:1.7}.person{border-bottom:1px solid var(--line);padding:10px 0;font-size:12px;line-height:1.6}.link{border:0;background:none;color:var(--navy);text-align:left;text-decoration:underline;padding:0;font:inherit;cursor:pointer}dialog{border:0;border-radius:10px;box-shadow:0 20px 90px #10244355;max-width:860px;width:94%;padding:28px;color:var(--ink)}dialog::backdrop{background:#142d4f88}dialog h2{padding-right:40px}.close{position:absolute;right:18px;top:14px;border:0;background:#eef2f8;border-radius:50%;width:30px;height:30px;font-size:20px}.detailgrid{display:grid;grid-template-columns:155px 1fr;gap:10px;font-size:13px;line-height:1.6}.detailgrid dt{color:var(--muted)}.detailgrid dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.record{border:1px solid var(--line);border-radius:7px;padding:17px;margin:14px 0}.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.form label.wide{grid-column:1/-1}#toast{position:fixed;bottom:25px;right:25px;background:var(--navy);color:white;max-width:500px;padding:14px 20px;border-radius:7px;box-shadow:0 8px 30px #1234;z-index:10;display:none}footer{font-size:11px;color:var(--muted);padding:0 32px 25px;line-height:1.7}.gold{color:#ffe19d}details.audit{background:white;border:1px solid var(--line);border-radius:7px;padding:15px;margin-top:18px}summary{cursor:pointer}#preview{line-height:1.7}.historyrow{padding:15px 0;border-bottom:1px solid var(--line)}.historyrow .actions{margin-top:8px}.pill{background:#eaf0f9;border-radius:20px;padding:5px 10px;font-size:11px}input[type=checkbox]{width:auto}.error{color:#a0233b;background:#fff0f2;padding:12px;border-radius:6px}.scope{font-size:10px;color:var(--muted)}@media(max-width:1000px){.filters{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}main{padding:20px 16px}header{padding:20px 16px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.filters,.cards,.form{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:25px}.tab{padding:13px 8px;font-size:11px}header h1{font-size:19px}header img{width:85px}main{padding:16px 10px}.panel{padding:14px}.detailgrid{grid-template-columns:1fr;gap:4px}.detailgrid dd{margin-bottom:12px}}@media print{header{print-color-adjust:exact}.filters,.actions,.tabs,footer{display:none}.tablewrap{max-height:none;overflow:visible}.chapter,th{position:static;print-color-adjust:exact}main{padding:10px}.panel{padding:0}body{font-size:11px}}\n\n.previous{background:#eee7fa;color:#644194}.previous-text{color:#644194}.stats{grid-template-columns:repeat(5,minmax(0,1fr))}.officer small{font-size:9px}.roster-note{color:#644194}@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}\n\n.combined-table{min-width:1430px;table-layout:fixed}.combined-table .chapter-heading,.combined-table .chapter{width:245px}.combined-table .column-groups th{height:34px;padding:9px 8px}.combined-table thead tr:nth-child(2) th{top:34px;padding:9px 6px;white-space:normal}.combined-table th.chapter-heading{z-index:4;left:0}.combined-table .role-label{display:block;font-size:9px;font-weight:400;line-height:1.3;margin-top:4px;white-space:normal}.combined-table .non-core-heading{background:#4f4077}.optional-label{display:block;font-size:9px;font-weight:bold;color:#644194;margin:4px 0}.combined-table .officer{max-width:115px;margin-left:auto;margin-right:auto}.combined-table td{padding:10px 7px}.combined-table .coverage{min-width:0}\n\n.ypo-dashboard {min-height:100vh;background:#f4f6fb;color:#172d4c;font-family:Arial,Helvetica,sans-serif;font-size:14px}.ypo-toast{position:fixed;bottom:25px;right:25px;background:#002f6c;color:white;max-width:min(500px,90vw);padding:14px 20px;border-radius:7px;box-shadow:0 8px 30px #1234;z-index:10}button:disabled{opacity:.45;cursor:not-allowed}dialog:not([open]){display:none}";
 
 const Core = (() => {
@@ -3581,8 +4364,8 @@ const applicable=(ch,r)=>r==='MO'?ch.type!=='YPO Gold':r==='MEO'?ch.type==='YPO 
 const isRemoved=name=>personKey(name)==='muddassarmalik';
 const cleanRoster=data=>({...data,rows:(data?.rows||[]).filter(r=>!isRemoved(r.name))});
 const optionalAppointment=r=>r.scope==='Chapter'&&core.includes(r.role)&&knownChapters.some(ch=>ch.name===r.chapter&&!applicable(ch,r.role));
-const flagFor=name=>personKey(name)==='talaalsahsah'?'Flag retained: Tala is registered as Saudi MO in the 23 November file; the roster lists Abdulaziz Al Bassam for that role.':personKey(name)==='joseamorim'?'Flag retained: Jose is listed as registered Oman Chair in the 25 November roster but is absent from the 23 November registration file.':'';
-const registrationKey=r=>r.registrationCountKey||(r.raw?'registration:'+JSON.stringify(r.raw):r.id);
+const flagFor=name=>personKey(name)==='talaalsahsah'?'Tala appears as Saudi MO in the registration export; the roster lists Abdulaziz Al Bassam for that role.':'';
+const registrationKey=r=>r.registrationCountKey||(r.raw?'registration:'+r.location+':'+JSON.stringify(r.raw):r.id);
 const registrationCount=records=>new Set(records.filter(r=>isIncluded(r)&&r.status==='Registered').map(registrationKey)).size;
 const confirmations=[
  {name:'Isabela Ududec',chapter:'YPO UAE Integrated',role:'MEO',types:['Chapter Member Engagement Officer'],note:'User confirmed Isabela Ududec as registered MEO. This is an optional non-core appointment for this chapter.'},
@@ -3597,17 +4380,19 @@ function isNetworkOfficer(raw,name){
 }
 const isIncluded=record=>!isRemoved(record.name)&&!['Network','Community','External'].includes(record.scope)&&!record.excluded;
 const reportRecords=records=>records.filter(isIncluded);
-function process(rows,chapters,location){let seen=new Set(),duplicates=0;const out=[];for(let [index,input] of rows.entries()){
+function process(rows,chapters,location){let seen=new Set(),duplicates=0,sourceRows=0;const out=[];for(const [index,input] of rows.entries()){
+ if(norm(input['Registration Type'])==='totals'&&!input['First Name']&&!input['Last Name']&&!input['Full Name'])break;
+ if(!Object.values(input).some(value=>String(value??'').trim()))continue;
+ sourceRows++;
  const raw=cleanRow(input);const fingerprint=JSON.stringify(Object.entries(raw).sort());if(seen.has(fingerprint)){duplicates++;continue;}seen.add(fingerprint);
  const get=(...keys)=>keys.map(k=>raw[k]).find(v=>v)||'';
  const name=get('Full Name','Officer Name')||[get('First Name'),get('Last Name')].filter(Boolean).join(' '), chapter=get('Primary Chapter','Chapter'), type=get('Registration Type','Officer Role'), session=get('Sessions (Optional)','Workshop/session','Workshop','Session'), loc=get('Location','Training location')||location||'';
- if(isRemoved(name))continue;
- const network=isNetworkOfficer(raw,name);
+ const manualExclusion=isRemoved(name), network=isNetworkOfficer(raw,name), community=/^community /i.test(type);
  const ch=chapters.find(c=>norm(c.name)===norm(chapter)), regional=/^regional /i.test(type), delivery=/delivery team/i.test(type), dual=/dual role/i.test(type);
  let role=roleOf(type);const sessionRoles=[...new Set(session.split(/[,;\n]/).map(roleOf).filter(Boolean))];let issues=[];
  if(!ch&&!network)issues.push('Chapter is not in the reference chapter list');if(!name)issues.push('Officer name is missing');if(!['Bangkok','San Diego'].includes(loc))issues.push('Location is missing or unrecognized');
- let scope=network?'Network':regional?'Regional':delivery?'Delivery team':'Chapter';
- if(network||delivery)role=null;
+ let scope=network?'Network':community?'Community':regional?'Regional':delivery?'Delivery team':'Chapter';
+ if(network||community||delivery)role=null;
  else if(regional)role=roleOf(type);
  else if(dual||!role){role=sessionRoles.length===1?sessionRoles[0]:null;issues.push(dual?'Dual-role appointment needs confirmation':'Officer role needs mapping');}
  const confirmation=!network&&confirmations.find(c=>norm(c.name)===norm(name)&&norm(c.chapter)===norm(chapter)&&c.types.some(t=>norm(t)===norm(type)));
@@ -3617,10 +4402,33 @@ function process(rows,chapters,location){let seen=new Set(),duplicates=0;const o
  const sourceStatus=get('Registration Status','Status');if(sourceStatus&&!/^(registered|confirmed|active)$/i.test(sourceStatus))issues.push('Source status requires review: '+sourceStatus);
  const date=get('Last Registration Date (GMT-05:00) Eastern [US & Canada]','Registration date','Registration Date');
  const status=issues.length?'Pending Verification':'Registered';
+ const admission=get('Admission Item'), historicalSession=get('Historical Sessions (Optional)'), historicalSessionDate=get('Historical session snapshot');
+ const sessionLabels=value=>[...new Set(value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean))].join('; ');
+ const displaySession=[sessionLabels(session||admission),historicalSession&&`Historical (${historicalSessionDate}): ${sessionLabels(historicalSession)}`].filter(Boolean).join(' · ');
  const id=[norm(name),norm(chapter),norm(type),norm(loc)].join('|');
- out.push({id,sourceRow:index+2,name,chapter:ch?.name||chapter,sourceChapter:chapter,type,role,scope,location:loc,session,displaySession:[...new Set(session.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean))].join('; '),date,status,issues,confirmation:confirmation?.note||'',excluded:network,exclusionReason:network?'Network Officer - excluded from reporting':'',raw});
- }return {records:out.map(enrich),sourceRows:rows.length,duplicates};}
-function diff(prev,next){const buckets=arr=>{let m=new Map();for(const r of arr){if(!m.has(r.id))m.set(r.id,[]);m.get(r.id).push(r);}return m;};const a=buckets(prev),b=buckets(next),added=[],missing=[],changed=[];for(const k of new Set([...a.keys(),...b.keys()])){let aa=[...(a.get(k)||[])],bb=[...(b.get(k)||[])];for(let i=aa.length-1;i>=0;i--){const j=bb.findIndex(r=>JSON.stringify(r.raw)===JSON.stringify(aa[i].raw));if(j>=0){aa.splice(i,1);bb.splice(j,1);}}while(aa.length&&bb.length)changed.push({before:aa.shift(),after:bb.shift()});missing.push(...aa);added.push(...bb);}return {added,missing,changed};}
+ out.push({id,sourceRow:index+2,name,chapter:ch?.name||chapter,sourceChapter:chapter,type,role,scope,location:loc,session,displaySession,date,status,issues,confirmation:confirmation?.note||'',excluded:network||community||manualExclusion,exclusionReason:manualExclusion?'Manual reporting exclusion retained':network?'Network Officer - excluded from reporting':community?'Community appointment - excluded from MENA officer reporting':'',raw});
+ }return {records:out.map(enrich),sourceRows,duplicates};}
+// Compare booking fields on matching identities. Missing columns do not establish changes.
+function sameBooking(before,after){
+ const sessionKey=value=>[...new Set(value.split(/[,;\n]/).map(norm).filter(Boolean))].sort().join('|');
+ const a=before.raw||{}, b=after.raw||{};
+ const sameField=key=>!Object.hasOwn(a,key)||!Object.hasOwn(b,key)||norm(a[key])===norm(b[key]);
+ return before.status===after.status&&(!before.date||!after.date||dateNumber(before.date)===dateNumber(after.date))
+   &&sameField('Admission Item')&&(!Object.hasOwn(a,'Sessions (Optional)')||!Object.hasOwn(b,'Sessions (Optional)')||sessionKey(before.session)===sessionKey(after.session));
+}
+function preserveSessions(processed,prior,chapters){
+ if(!prior)return processed;
+ return {...processed,records:processed.records.map(record=>{
+  if(Object.hasOwn(record.raw,'Sessions (Optional)')||record.session)return record;
+  const candidates=prior.records.filter(old=>old.id===record.id);
+  if(candidates.length!==1)return record;
+  const old=candidates[0], historical=old.session||old.raw?.['Historical Sessions (Optional)'];
+  if(!historical)return record;
+  const raw={...record.raw,'Historical Sessions (Optional)':historical,'Historical session snapshot':old.session?prior.date:old.raw['Historical session snapshot']};
+  return {...process([raw],chapters,record.location).records[0],sourceRow:record.sourceRow};
+ })};
+}
+function diff(prev,next){const buckets=arr=>{let m=new Map();for(const r of arr){if(!m.has(r.id))m.set(r.id,[]);m.get(r.id).push(r);}return m;};const a=buckets(prev),b=buckets(next),added=[],missing=[],changed=[];for(const k of new Set([...a.keys(),...b.keys()])){let aa=[...(a.get(k)||[])],bb=[...(b.get(k)||[])];for(let i=aa.length-1;i>=0;i--){const j=bb.findIndex(r=>sameBooking(aa[i],r));if(j>=0){aa.splice(i,1);bb.splice(j,1);}}while(aa.length&&bb.length)changed.push({before:aa.shift(),after:bb.shift()});missing.push(...aa);added.push(...bb);}return {added,missing,changed};}
 function csv(text){text=text.replace(/^\uFEFF/,'');const sep=(text.split(/\r?\n/)[0].match(/;/g)||[]).length>(text.split(/\r?\n/)[0].match(/,/g)||[]).length?';':',';let rows=[],row=[],field='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(c===sep&&!quoted){row.push(field);field='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field='';}else field+=c;}if(quoted)throw Error('CSV contains an unfinished quoted field.');row.push(field);if(row.some(x=>x.trim()))rows.push(row);if(rows.length<2)throw Error('No registration rows found.');let headers=rows.shift().map(h=>h.trim());if(new Set(headers).size!==headers.length)throw Error('Duplicate column headings found.');return rows.map((r,i)=>{if(r.length!==headers.length)throw Error('Column count differs at CSV row '+(i+2));return Object.fromEntries(headers.map((h,j)=>[h,r[j]]));});}
 function cell(ch,r,records,loaded=true){const related=records.filter(x=>isIncluded(x)&&x.chapter===ch.name&&x.role===r&&x.scope==='Chapter');const good=related.filter(x=>x.status==='Registered'),prior=related.filter(x=>x.previouslyTrained);return {records:related,status:!applicable(ch,r)?'Not Applicable':good.length?'Registered':prior.length?'Previously trained':related.some(x=>x.status==='Unregistered')?'Unregistered':related.length||!loaded?'Pending Verification':'Unregistered',conflict:false,optional:!applicable(ch,r)};}
 function displayCell(ch,role,records,loaded=true){
@@ -3631,7 +4439,7 @@ function displayCell(ch,role,records,loaded=true){
 }
 // Only these two labels are presented to users; other internal states stay blank.
 const visibleStatus=status=>['Registered','Unregistered','Previously trained'].includes(status)?status:'';
-function refreshSnapshot(snapshot,chapters){return {...snapshot,records:snapshot.records.filter(r=>!isRemoved(r.name)).map(record=>record.raw?{...process([record.raw],chapters,snapshot.location).records[0],sourceRow:record.sourceRow}:record).filter(r=>r.name&&!isRemoved(r.name))};}
+function refreshSnapshot(snapshot,chapters){return {...snapshot,records:snapshot.records.map(record=>record.raw?{...process([record.raw],chapters,snapshot.location).records[0],sourceRow:record.sourceRow}:record).filter(r=>r.name)};}
 const reportingDiff=(prev,next)=>diff(reportRecords(prev),reportRecords(next));
 function setRoster(data,chapters){
  knownChapters=chapters;officerRoster={...data,rows:(data?.rows||[]).filter(x=>!isRemoved(x.name)).map(x=>{
@@ -3644,12 +4452,13 @@ const sameAppointment=(r,x)=>r.scope===x.scope&&personKey(r.name)===personKey(x.
 function enrich(record){const matches=officerRoster.rows.filter(x=>sameAppointment(record,x));return {...record,previouslyTrained:matches.some(x=>x.previouslyTrained),rosterRows:matches.map(x=>x.sourceRow),rosterMatched:matches.length>0,source:record.source||'Registration file',reviewFlag:flagFor(record.name)};}
 function hasLocation(snapshots,location){return snapshots.some(s=>s.location===location)||officerRoster.rows.some(x=>isIncluded(x)&&x.location===location&&/Workshop Registered/i.test(x.workshopRegistration));}
 function viewRecords(snapshots,location='All'){
- const source=snapshots.flatMap(s=>s.records).filter(r=>!isRemoved(r.name)).map(r=>r.raw?{...process([r.raw],knownChapters,r.location).records[0],sourceRow:r.sourceRow}:enrich(r)).filter(r=>location==='All'||r.location===location);
+ const source=snapshots.flatMap(s=>s.records).map(r=>r.raw?{...process([r.raw],knownChapters,r.location).records[0],sourceRow:r.sourceRow}:enrich(r)).filter(r=>location==='All'||r.location===location);
  const result=[...source];
  for(const x of officerRoster.rows){
   if(source.some(r=>sameAppointment(r,x)))continue;
   const active=snapshots.filter(s=>s.location===x.location).sort((a,b)=>b.date.localeCompare(a.date))[0];
-  const hasRegistration=/^Workshop Registered$/i.test(x.workshopRegistration)&&!!x.location&&(!active||active.date<=officerRoster.date);
+  const confirmedDual=source.find(r=>r.status==='Registered'&&r.location===x.location&&personKey(r.name)==='nuhaabujaber'&&personKey(r.name)===personKey(x.name)&&r.type==='Dual Role Officer'&&x.scope==='Regional'&&x.role==='FO');
+  const hasRegistration=!!confirmedDual||(/^Workshop Registered$/i.test(x.workshopRegistration)&&!!x.location&&(!active||(!active.authoritative&&active.date<=officerRoster.date)));
   const registeredHere=hasRegistration&&(location==='All'||location===x.location);
   const status=registeredHere?'Registered':x.previouslyTrained?'Previously trained':'Unregistered';
   const linked=registeredHere&&source.find(r=>r.status==='Registered'&&r.location===x.location&&personKey(r.name)===personKey(x.name));
@@ -3657,7 +4466,8 @@ function viewRecords(snapshots,location='All'){
  }
  return result;
 }
-function reconcile(registrations){
+function reconcile(snapshots){
+ const registrations=snapshots.flatMap(s=>s.records);
  const findings=[];
  const add=(category,r,detail,match)=>findings.push({category,name:r.name,chapter:r.chapter,role:r.type||r.title,registrationStatus:r.status||r.workshopRegistration,rosterRows:match?.map(x=>x.sourceRow).join(', ')||'',flagged:!!flagFor(r.name),detail});
  for(const r of registrations.filter(x=>isIncluded(x)&&['Chapter','Regional'].includes(x.scope))){
@@ -3670,21 +4480,22 @@ function reconcile(registrations){
  for(const x of officerRoster.rows.filter(x=>isIncluded(x)&&/^Workshop Registered$/i.test(x.workshopRegistration))){
   if(registrations.some(r=>sameAppointment(r,x)&&r.location===x.location))continue;
   const existing=registrations.find(r=>personKey(r.name)===personKey(x.name)&&r.location===x.location&&r.status==='Registered');
-  if(existing){add('Existing registration — additional appointment',x,x.name+' is already in the 23 November Bangkok file as '+existing.type+'. The roster confirms '+x.title+' as another appointment. This is not a missing or new event registration and is not counted twice.',[x]);continue;}
-  add(x.location==='San Diego'?'San Diego registration from roster':'Bangkok registration newly reported',x,'Roster reports '+x.location+' registration. No matching record in the supplied 23 November Bangkok CSV. Added with roster provenance; registration date and workshop are not supplied.',[x]);
+  if(existing){add('Existing registration — additional appointment',x,'The selected '+x.location+' export lists '+existing.type+'. The roster lists '+x.title+' as another appointment. The booking counts once.',[x]);continue;}
+  const complete=snapshots.some(s=>s.location===x.location&&s.authoritative);
+  add(complete?'Roster registration absent from complete snapshot':'Roster registration without matching export row',x,complete?'The roster reports '+x.location+' registration. The complete snapshot has no matching booking, so it contributes no registration to this report.':'The roster reports '+x.location+' registration. No matching row appears in the selected exports.',[x]);
  }
  for(const x of officerRoster.rows.filter(x=>x.scope==='Chapter'&&core.includes(x.role))){
   const ch=knownChapters.find(ch=>ch.name===x.chapter);
   if(!applicable(ch,x.role)&&!findings.some(f=>f.category==='Optional non-core appointment'&&f.chapter===x.chapter&&f.role===x.title))add('Optional non-core appointment',x,'This is a valid appointed role. It is shown with non-core officers and is not part of the core-role coverage requirement.',[x]);
  }
- for(const name of ['Tala Alsahsah','Jose Amorim']){if(findings.some(f=>personKey(f.name)===personKey(name)&&f.flagged))continue;const r=registrations.find(r=>personKey(r.name)===personKey(name))||officerRoster.rows.find(r=>personKey(r.name)===personKey(name));if(r)add('Flag retained for review',r,flagFor(name));}
+ for(const name of ['Tala Alsahsah']){if(findings.some(f=>personKey(f.name)===personKey(name)&&f.flagged))continue;const r=registrations.find(r=>personKey(r.name)===personKey(name))||officerRoster.rows.find(r=>personKey(r.name)===personKey(name));if(r)add('Flag retained for review',r,flagFor(name));}
  return findings;
 }
 function parseRosterRows(rows){
  if(!rows.length||!Object.hasOwn(rows[0],'Position Title')||!Object.hasOwn(rows[0],'Previously Trained'))throw Error('The officer roster requires Position Title and Previously Trained (Column K) headings.');
  return rows.map((r,i)=>({sourceRow:i+2,name:[r['First Name'],r['Last Name']].filter(Boolean).join(' ').trim(),chapter:r['Position Account Name']||r['Account Name  ↑']||r['Account Name']||'',parent:r['Position Parent Account']||'',title:r['Position Title']||'',appointmentStatus:r.Status||'',workshopRegistration:r['Workshop Registration']||'',event:r['Event Name']||'',previouslyTrained:r['Previously Trained']===true||['true','1'].includes(norm(r['Previously Trained']))})).filter(r=>r.title&&r.name&&!isRemoved(r.name));
 }
-return {roles,core,non,norm,personKey,roleOf,applicable,process,diff,csv,cell,displayCell,cleanRow,refreshSnapshot,visibleStatus,isIncluded,reportRecords,reportingDiff,setRoster,getRoster,enrich,viewRecords,hasLocation,reconcile,sameAppointment,parseRosterRows,isRemoved,optionalAppointment,flagFor,registrationCount,cleanRoster};
+return {roles,core,non,norm,personKey,roleOf,applicable,process,preserveSessions,diff,csv,cell,displayCell,cleanRow,refreshSnapshot,visibleStatus,isIncluded,reportRecords,reportingDiff,setRoster,getRoster,enrich,viewRecords,hasLocation,reconcile,sameAppointment,parseRosterRows,isRemoved,optionalAppointment,flagFor,registrationCount,cleanRoster};
 })();
 
 Core.setRoster(SEED.roster, SEED.chapters);
@@ -3831,17 +4642,24 @@ const PdfReport = (() => {
 
 
 // Browser-native .xlsx reader for current Edge/Chrome; CSV is also supported.
-async function readXlsx(buffer){const view=new DataView(buffer),bytes=new Uint8Array(buffer),decoder=new TextDecoder();let end=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(view.getUint32(i,true)===0x06054b50){end=i;break;}if(end<0)throw Error('This is not a readable .xlsx file. Save it as Excel Workbook (.xlsx) or CSV.');const n=view.getUint16(end+10,true),files=new Map();let at=view.getUint32(end+16,true);for(let i=0;i<n;i++){if(view.getUint32(at,true)!==0x02014b50)throw Error('Invalid Excel archive.');const method=view.getUint16(at+10,true),size=view.getUint32(at+20,true),ulen=view.getUint32(at+24,true),nl=view.getUint16(at+28,true),el=view.getUint16(at+30,true),cl=view.getUint16(at+32,true),offset=view.getUint32(at+42,true),name=decoder.decode(bytes.slice(at+46,at+46+nl));if(ulen>30000000)throw Error('Workbook sheet exceeds the 30 MB uncompressed limit.');files.set(name,{method,size,offset});at+=46+nl+el+cl;}
+async function readXlsx(buffer, sourceFilename){const view=new DataView(buffer),bytes=new Uint8Array(buffer),decoder=new TextDecoder();let end=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(view.getUint32(i,true)===0x06054b50){end=i;break;}if(end<0)throw Error('This is not a readable .xlsx file. Save it as Excel Workbook (.xlsx) or CSV.');const n=view.getUint16(end+10,true),files=new Map();let at=view.getUint32(end+16,true);for(let i=0;i<n;i++){if(view.getUint32(at,true)!==0x02014b50)throw Error('Invalid Excel archive.');const method=view.getUint16(at+10,true),size=view.getUint32(at+20,true),ulen=view.getUint32(at+24,true),nl=view.getUint16(at+28,true),el=view.getUint16(at+30,true),cl=view.getUint16(at+32,true),offset=view.getUint32(at+42,true),name=decoder.decode(bytes.slice(at+46,at+46+nl));if(ulen>30000000)throw Error('Workbook sheet exceeds the 30 MB uncompressed limit.');files.set(name,{method,size,offset});at+=46+nl+el+cl;}
  async function xml(path){const f=files.get(path);if(!f)return null;let p=f.offset+30+view.getUint16(f.offset+26,true)+view.getUint16(f.offset+28,true),data=bytes.slice(p,p+f.size);if(f.method===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else if(f.method!==0)throw Error('Excel compression is not supported. Please use CSV.');const doc=new DOMParser().parseFromString(decoder.decode(data),'application/xml');if(doc.querySelector('parsererror'))throw Error('Workbook XML cannot be read.');return doc;}
  const strings=await xml('xl/sharedStrings.xml'),shared=strings?[...strings.getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
  const workbook=await xml('xl/workbook.xml'),rels=await xml('xl/_rels/workbook.xml.rels');if(!workbook||!rels)throw Error('Workbook metadata is missing.');const sheets=[];
- for(const sheet of workbook.getElementsByTagName('sheet')){const relation=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===sheet.getAttribute('r:id'));if(!relation)continue;let target=relation.getAttribute('Target');target=target.startsWith('/')?target.slice(1):'xl/'+target;target=target.replace('xl/../','');const doc=await xml(target);if(!doc)continue;let matrix=[...doc.getElementsByTagName('row')].map(row=>{const arr=[];for(const c of row.getElementsByTagName('c')){let ref=c.getAttribute('r').match(/[A-Z]+/)[0],col=0;for(const ch of ref)col=col*26+ch.charCodeAt(0)-64;let type=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent||'';arr[col-1]=type==='s'?shared[+v]:type==='inlineStr'?[...c.getElementsByTagName('t')].map(t=>t.textContent).join(''):v;}return arr;}).filter(r=>r.some(x=>x));if(matrix.length<2)continue;const head=matrix.shift().map(h=>String(h??'').trim());sheets.push({name:sheet.getAttribute('name'),rows:matrix.map(row=>Object.fromEntries(head.map((h,i)=>{let val=row[i]??'';if(/registration.*date/i.test(h)&&/^\d+(\.\d+)?$/.test(val)){const d=new Date((+val-25569)*86400000);val=`${d.getUTCMonth()+1}/${d.getUTCDate()}/${d.getUTCFullYear()} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;}return [h,String(val)];})))});}
+ for(const sheet of workbook.getElementsByTagName('sheet')){const relation=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===sheet.getAttribute('r:id'));if(!relation)continue;let target=relation.getAttribute('Target');target=target.startsWith('/')?target.slice(1):'xl/'+target;target=target.replace('xl/../','');const doc=await xml(target);if(!doc)continue;let matrix=[...doc.getElementsByTagName('row')].map(row=>{const arr=[];for(const c of row.getElementsByTagName('c')){let ref=c.getAttribute('r').match(/[A-Z]+/)[0],col=0;for(const ch of ref)col=col*26+ch.charCodeAt(0)-64;let type=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent||'';arr[col-1]=type==='s'?shared[+v]:type==='inlineStr'?[...c.getElementsByTagName('t')].map(t=>t.textContent).join(''):v;}return arr;}).filter(r=>r.some(x=>x));if(matrix.length<2)continue;const head=matrix.shift().map(h=>String(h??'').trim());sheets.push({name:sheet.getAttribute('name'),rows:matrix.map(row=>Object.fromEntries(head.map((h,i)=>{let val=row[i]??'';if(/registration.*date/i.test(h)&&/^\d+(\.\d+)?$/.test(val)){const d=new Date(Math.round((+val-25569)*86400)*1000);let month=d.getUTCMonth()+1,day=d.getUTCDate();/* The 30 November exports store ambiguous November dates with day and month transposed. */ if (/^(BKK|SD)_30 NOV\.xlsx$/i.test(sourceFilename||'')&&d.getUTCFullYear()===2026&&day===11)[month,day]=[day,month];val=`${month}/${day}/${d.getUTCFullYear()} ${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2,'0')}`;}return [h,String(val)];}).filter(([heading])=>heading)))});}
  if(!sheets.length)throw Error('No worksheets containing data were found.');return sheets;}
 
 
 const STORAGE_KEY = "ypo-mena-glc-2027-react-v1";
 const INITIAL_RESULT = Core.process(SEED.rows, SEED.chapters, "Bangkok");
 const INITIAL_SNAPSHOT = { id: "bangkok-2026-11-23", date: "2026-11-23", location: "Bangkok", filename: "BKK_23 NOV(Registrant Details).csv", mode: "complete", ...INITIAL_RESULT };
+
+const BUILT_IN_SNAPSHOTS = [INITIAL_SNAPSHOT, ...NOVEMBER_30.map(([location, filename, rows]) => {
+  const result = Core.process(rows, SEED.chapters, location);
+  const records = Core.preserveSessions(result, location === "Bangkok" ? INITIAL_SNAPSHOT : null, SEED.chapters).records;
+  return { ...result, records, id: `${location.toLowerCase().replace(" ", "-")}-2026-11-30`, date: "2026-11-30", location, filename, mode: "complete", authoritative: true };
+})];
+const DEFAULT_FILTERS = { chapter: "", name: "", role: "All", location: "All", status: "All", sort: "coverage-desc" };
 
 const STATUS_CLASS = { Registered: "registered", Unregistered: "unregistered", "Previously trained": "previous" };
 const STATUS_ICON = { Registered: "✓", Unregistered: "○", "Previously trained": "↺" };
@@ -3886,12 +4704,15 @@ export default function App() {
   const [rosterUpload, setRosterUpload] = useState({ date: todayDubai(), rows: [] });
   useEffect(() => { try { localStorage.setItem("ypo-mena-glc-2027-roster-v1", JSON.stringify(roster)); } catch {} }, [roster]);
   const [snapshots, setSnapshots] = useState(() => {
-    if (typeof window === "undefined") return [INITIAL_SNAPSHOT];
-    try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); return Array.isArray(saved) && saved.length && saved.every(s => Array.isArray(s.records)) ? saved.map(s => Core.refreshSnapshot(s, SEED.chapters)) : [INITIAL_SNAPSHOT]; }
-    catch { return [INITIAL_SNAPSHOT]; }
+    if (typeof window === "undefined") return BUILT_IN_SNAPSHOTS;
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      const history = Array.isArray(saved) ? saved.filter(s => Array.isArray(s?.records) && !BUILT_IN_SNAPSHOTS.some(builtIn => builtIn.id === s.id)) : [];
+      return [...BUILT_IN_SNAPSHOTS, ...history.map(s => Core.refreshSnapshot(s, SEED.chapters))];
+    } catch { return BUILT_IN_SNAPSHOTS; }
   });
   const [storageOK, setStorageOK] = useState(true);
-  const [filters, setFilters] = useState({ chapter: "", name: "", role: "All", location: "Bangkok", status: "All", sort: "coverage-desc" });
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [tab, setTab] = useState(0);
   const [report, setReport] = useState("current");
   const [tableSort, setTableSort] = useState({ key: "name", direction: 1 });
@@ -3925,8 +4746,18 @@ export default function App() {
   }, [selected, filters, tab, roster]);
   const sortedDetails = useMemo(() => [...model.details].sort((a, b) => tableSort.direction * (tableSort.key === "date" ? dateNumber(a.date) - dateNumber(b.date) : String(a[tableSort.key] || "").localeCompare(String(b[tableSort.key] || ""), undefined, { numeric: true }))), [model.details, tableSort]);
   const missingLocations = ["Bangkok", "San Diego"].filter(location => !Core.hasLocation(selected, location));
+  const possibleMoves = selected.flatMap(current => {
+    const prior = previousSnapshot(current, snapshots);
+    if (!prior) return [];
+    const { missing } = Core.reportingDiff(prior.records, current.records);
+    return missing.flatMap(before => {
+      const candidates = selected.filter(s => s.location !== current.location && s.date === current.date)
+        .flatMap(s => Core.reportRecords(s.records)).filter(after => Core.personKey(after.name) === Core.personKey(before.name) && normalize(after.chapter) === normalize(before.chapter) && normalize(after.type) === normalize(before.type));
+      return candidates.length === 1 ? [{ before, after: candidates[0] }] : [];
+    });
+  });
   const flagged = model.details.filter(r => r.reviewFlag || r.issues.length);
-  const rosterDiscrepancies = Core.reconcile(selected.flatMap(s => s.records)).filter(f => f.flagged || ["Officer differs from roster", "Officer not matched to roster", "Role or chapter differs", "Registration status differs"].includes(f.category));
+  const rosterDiscrepancies = Core.reconcile(selected).filter(f => f.flagged || ["Officer differs from roster", "Officer not matched to roster", "Role or chapter differs", "Registration status differs"].includes(f.category));
   const changeFilter = (key, value) => setFilters(current => ({ ...current, [key]: value }));
   const openRecords = (records, title) => setModal({ kind: "records", title, records });
   const exportDetails = () => {
@@ -3957,7 +4788,7 @@ export default function App() {
       const processed = Core.process(rows, SEED.chapters, importForm.location);
       if (processed.records.some(r => r.location !== importForm.location)) throw Error("The file contains a different or mixed location. Import each location separately.");
       const prior = snapshots.filter(s => s.location === importForm.location && s.date <= importForm.date).sort((a, b) => b.date.localeCompare(a.date) || snapshots.indexOf(b) - snapshots.indexOf(a))[0];
-      let records = processed.records;
+      let { records } = Core.preserveSessions(processed, prior, SEED.chapters);
       if (importForm.mode === "incremental" && prior) { const identities = new Set(records.map(r => r.id)); records = [...prior.records.filter(r => !identities.has(r.id)), ...records]; }
       return { ...processed, records, prior, delta: prior ? Core.reportingDiff(prior.records, records) : null };
     } catch (error) { return { error: error.message }; }
@@ -3967,7 +4798,7 @@ export default function App() {
     setReading(true); setImportError(""); setImportForm(current => ({ ...current, sheets: [], filename: file.name, sheet: 0 }));
     try {
       if (file.size > 20000000) throw Error("Choose a file smaller than 20 MB.");
-      const sheets = /\.xlsx$/i.test(file.name) ? await readXlsx(await file.arrayBuffer()) : /\.csv$/i.test(file.name) ? [{ name: file.name, rows: Core.csv(await file.text()) }] : null;
+      const sheets = /\.xlsx$/i.test(file.name) ? await readXlsx(await file.arrayBuffer(), file.name) : /\.csv$/i.test(file.name) ? [{ name: file.name, rows: Core.csv(await file.text()) }] : null;
       if (!sheets) throw Error("Choose a .csv or .xlsx file. Save older .xls files as .xlsx first.");
       setImportForm(current => ({ ...current, sheets, filename: file.name, sheet: 0 }));
     } catch (error) { setImportError(error.message); } finally { setReading(false); }
@@ -3975,7 +4806,7 @@ export default function App() {
   function saveImport() {
     if (!importPreview || importPreview.error || reading) return;
     const { prior, delta, ...processed } = importPreview;
-    const snapshot = { ...processed, id: globalThis.crypto?.randomUUID?.() || `snapshot-${Date.now()}-${Math.random()}`, location: importForm.location, date: importForm.date, filename: importForm.filename, mode: importForm.mode };
+    const snapshot = { ...processed, id: globalThis.crypto?.randomUUID?.() || `snapshot-${Date.now()}-${Math.random()}`, location: importForm.location, date: importForm.date, filename: importForm.filename, mode: importForm.mode, authoritative: importForm.mode === "complete" };
     setSnapshots(current => [...current, snapshot]); setReport("current"); setModal(null);
     setMessage("Weekly snapshot saved. Review Data quality & weekly changes for the comparison.");
   }
@@ -3987,7 +4818,7 @@ export default function App() {
       if (data.roster?.rows?.length) setRoster(Core.cleanRoster(data.roster));
       const restored = data.snapshots.map(s => {
         if (!s.id || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || !["Bangkok", "San Diego"].includes(s.location) || !Array.isArray(s.records) || !s.records.every(r => r.raw)) throw Error("Invalid snapshot in backup.");
-        return { id: s.id, date: s.date, location: s.location, filename: s.filename || "Restored report", mode: s.mode || "complete", ...Core.process(s.records.map(r => r.raw), SEED.chapters, s.location), sourceRows: s.sourceRows ?? s.records.length, duplicates: s.duplicates ?? 0 };
+        return { id: s.id, date: s.date, location: s.location, filename: s.filename || "Restored report", mode: s.mode || "complete", authoritative: s.authoritative === true, ...Core.process(s.records.map(r => r.raw), SEED.chapters, s.location), sourceRows: s.sourceRows ?? s.records.length, duplicates: s.duplicates ?? 0 };
       });
       setSnapshots(current => [...current, ...restored.filter(s => !current.some(existing => existing.id === s.id))]); setMessage("History backup restored and merged.");
     } catch (error) { setMessage("Could not restore history: " + error.message); }
@@ -4021,7 +4852,7 @@ export default function App() {
     return <><div className="panelhead"><div><h2>MENA regional officers</h2><div className="muted">Regional appointments are shown separately and do not increase chapter-role coverage. Column K remains visible even when an officer is registered.</div></div><span className="pill">{records.filter(r => r.status === "Registered").length} registered / {records.length} appointments</span></div><div className="tablewrap"><table><thead><tr><th>Officer</th><th>Regional appointment</th><th>Registration status</th><th>Previously trained</th><th>Location / source</th></tr></thead><tbody>{records.map((r, i) => <tr key={`${r.id}-${i}`}><td><button className="link" onClick={() => openRecords([r], "Regional officer details")}>{r.name}</button></td><td>{r.type}</td><td><StatusBadge status={r.status} /></td><td>{r.previouslyTrained ? <StatusBadge status="Previously trained" /> : ""}</td><td>{r.location || "No current-location registration"}<div className="scope">{r.source}</div></td></tr>)}</tbody></table></div></>;
   }
   function renderRosterCheck() {
-    const findings = Core.reconcile(selected.flatMap(s => s.records));
+    const findings = Core.reconcile(selected);
     const rows = Core.getRoster().rows;
     const exportCheck = () => {
       const columns = ["Category", "Officer", "Chapter / account", "Role", "Roster worksheet rows", "Finding"];
@@ -4071,7 +4902,7 @@ export default function App() {
   }
   function renderDetails() {
     const columns = { name: "Officer name", chapter: "Chapter", type: "Officer role", location: "Location", displaySession: "Workshop / session", date: "Registration date¹", status: "Registration status" };
-    return <><div className="panelhead"><div><h2>Registration details</h2><div className="muted">{sortedDetails.length} source records. Network Officers are excluded from counts and chapter coverage; their source records remain visible here.</div></div><button className="btn" onClick={exportDetails}>↓ Export CSV</button></div><div className="tablewrap"><table><thead><tr>{Object.entries(columns).map(([key, label]) => <th key={key}><button onClick={() => setTableSort(current => ({ key, direction: current.key === key ? -current.direction : 1 }))}>{label} {tableSort.key === key ? tableSort.direction === 1 ? "↑" : "↓" : "↕"}</button></th>)}</tr></thead><tbody>{sortedDetails.map((r, i) => <tr key={`${r.id}-${i}`}><td><button className="link" onClick={() => openRecords([r], "Individual registration")}>{r.name || "Name not supplied"}</button></td><td>{r.chapter}</td><td>{r.confirmation && r.role ? Core.roles[r.role] : r.type}<div className="scope">{r.scope}{r.excluded ? " · Excluded from reporting" : r.role ? ` · ${r.role}` : ""}</div></td><td>{r.location}</td><td style={{ minWidth: 210 }}>{r.displaySession || "Not supplied"}</td><td style={{ whiteSpace: "nowrap" }}>{r.date || "Not supplied"}</td><td><StatusBadge status={r.status} />{r.previouslyTrained && r.status === "Registered" && <div className="scope previous-text">Also previously trained</div>}</td></tr>)}</tbody></table>{!sortedDetails.length && <div className="empty">No matching source records. Unregistered roles have no officer record.</div>}</div><p className="muted">¹ The source supplies Last Registration Date, retained in Eastern GMT−05:00. It may represent an update rather than the original booking date.</p></>;
+    return <><div className="panelhead"><div><h2>Registration details</h2><div className="muted">{sortedDetails.length} source records. Network, Community and manually excluded source records remain visible here and are excluded from counts and chapter coverage.</div></div><button className="btn" onClick={exportDetails}>↓ Export CSV</button></div><div className="tablewrap"><table><thead><tr>{Object.entries(columns).map(([key, label]) => <th key={key}><button onClick={() => setTableSort(current => ({ key, direction: current.key === key ? -current.direction : 1 }))}>{label} {tableSort.key === key ? tableSort.direction === 1 ? "↑" : "↓" : "↕"}</button></th>)}</tr></thead><tbody>{sortedDetails.map((r, i) => <tr key={`${r.id}-${i}`}><td><button className="link" onClick={() => openRecords([r], "Individual registration")}>{r.name || "Name not supplied"}</button></td><td>{r.chapter}</td><td>{r.confirmation && r.role ? Core.roles[r.role] : r.type}<div className="scope">{r.scope}{r.excluded ? " · Excluded from reporting" : r.role ? ` · ${r.role}` : ""}</div></td><td>{r.location}</td><td style={{ minWidth: 210 }}>{r.displaySession || "Not supplied"}</td><td style={{ whiteSpace: "nowrap" }}>{r.date || "Not supplied"}</td><td><StatusBadge status={r.status} />{r.previouslyTrained && r.status === "Registered" && <div className="scope previous-text">Also previously trained</div>}</td></tr>)}</tbody></table>{!sortedDetails.length && <div className="empty">No matching source records. Unregistered roles have no officer record.</div>}</div><p className="muted">¹ The source supplies Last Registration Date, retained in Eastern GMT−05:00. It may represent an update rather than the original booking date.</p></>;
   }
   const stats = [
     ["Chapters in view", model.chapters.length, "27 chapters in reference roster"],
@@ -4084,16 +4915,17 @@ export default function App() {
     <style>{DASHBOARD_CSS}</style>
     <header><div><div className="eyebrow">Middle East & North Africa</div><h1 style={{ fontWeight: 800 }}>MENA GLC Registrations 2027</h1><p>Bangkok · 15–16 March 2027 &nbsp; | &nbsp; San Diego · 3–4 May 2027</p></div></header>
     <main><div className="topline"><div><span className="eyebrow" style={{ color: "#64748b" }}>Registration intelligence</span><p className="muted" style={{ margin: "6px 0 0" }}>Data as of <b>{selected.map(s => `${s.location}: ${s.date}`).join(" · ")}</b><br />Officer roster: <b>{roster.date}</b></p></div><div className="actions"><button className="btn" onClick={() => { setRosterUpload({ date: todayDubai(), rows: [] }); setModal({ kind: "roster", title: "Update officer roster" }); }}>↑ Update officer roster</button><button className="btn" disabled={savingPdf} onClick={saveAllChaptersPdf} title="Includes every chapter and officer name for the selected report and location, regardless of chapter, officer, role or status filters.">{savingPdf ? "Saving PDF…" : "↓ Save PDF — all chapters"}</button><button className="btn" onClick={() => setModal({ kind: "history", title: "Weekly history & backups" })}>Weekly history & backups</button><button className="btn" onClick={exportDetails}>↓ Export CSV</button><button className="btn primary" onClick={() => { setImportForm({ location: filters.location === "San Diego" ? "San Diego" : "Bangkok", date: todayDubai(), mode: "complete", filename: "", sheet: 0, sheets: [] }); setImportError(""); setModal({ kind: "import", title: "Import weekly registration report" }); }}>↑ Import weekly report</button></div></div>
-      <div className="notice">{missingLocations.length > 0 && <><b>{missingLocations.join(" and ")} data not loaded.</b> </>}Registration tracking for the 2027 cycle. {missingLocations.length > 0 ? "Unregistered means no matching record in the loaded location data; coverage across both locations is incomplete. " : "Both locations have registration evidence; roster-sourced records may not include session or booking dates. "}{filters.name && "Officer search limits coverage to matching names. "}Previously trained means Column K is TRUE for that appointment and does not imply attendance in 2027. All metrics reflect the active filters. {!storageOK && <b>Browser storage unavailable. Export history before closing.</b>}</div>
+      <div className="notice">{missingLocations.length > 0 && <><b>{missingLocations.join(" and ")} data not loaded.</b> </>}Registration tracking for the 2027 cycle. {missingLocations.length > 0 ? "Unregistered means no matching record in the loaded location data; coverage across both locations is incomplete. " : selected.every(s => s.authoritative) ? "Complete registration snapshots are loaded for Bangkok and San Diego. " : "Available registration evidence may include roster entries with no session or booking date. "}{filters.name && "Officer search limits coverage to matching names. "}Previously trained means Column K is TRUE for that appointment and does not imply attendance in 2027. All metrics reflect the active filters. {!storageOK && <b>Browser storage unavailable. Export history before closing.</b>}</div>
       {rosterDiscrepancies.length > 0 && <div className="notice amber"><b>Roster comparison: {rosterDiscrepancies.length} officer discrepancy to review.</b> Registrations are retained until clarified. <button className="link" onClick={() => setTab(4)}>View roster check</button></div>}
       <div className="stats">{stats.map(([label, value, note]) => <div className="stat" key={label}><label>{label}</label><strong>{value}</strong><small>{note}</small></div>)}</div>
-      <div className="filters"><label>Chapter<input type="search" placeholder="Search chapters…" value={filters.chapter} onChange={e => changeFilter("chapter", e.target.value)} /></label><label>Officer name<input type="search" placeholder="Search officers…" value={filters.name} onChange={e => changeFilter("name", e.target.value)} /></label><label>Officer role<select value={filters.role} onChange={e => changeFilter("role", e.target.value)}><option value="All">All officer roles</option>{Object.entries(Core.roles).map(([key, value]) => <option key={key} value={key}>{key} · {value}</option>)}</select></label><label>Training location<select value={filters.location} onChange={e => changeFilter("location", e.target.value)}>{["All", "Bangkok", "San Diego"].map(value => <option key={value}>{value}</option>)}</select></label><label>Registration status<select value={filters.status} onChange={e => changeFilter("status", e.target.value)}>{["All", ...Object.keys(STATUS_CLASS)].map(value => <option key={value}>{value}</option>)}</select></label><label>Chapter order<select value={filters.sort} onChange={e => changeFilter("sort", e.target.value)}><option value="coverage-desc">Coverage: high to low</option><option value="coverage-asc">Coverage: low to high</option><option value="name">Chapter name</option></select></label><button className="btn" onClick={() => setFilters({ chapter: "", name: "", role: "All", location: "Bangkok", status: "All", sort: "coverage-desc" })}>Reset</button></div>
-      <div style={{ maxWidth: 430 }}><label className="muted" htmlFor="ypo-report-view">Report / historical snapshot</label><select id="ypo-report-view" style={{ marginTop: 6 }} value={report} onChange={e => setReport(e.target.value)}><option value="current">Current combined report</option>{[...snapshots].reverse().map(s => <option key={s.id} value={s.id}>{s.location} · {s.date} · {s.filename}</option>)}</select></div>
+      <div className="filters"><label>Chapter<input type="search" placeholder="Search chapters…" value={filters.chapter} onChange={e => changeFilter("chapter", e.target.value)} /></label><label>Officer name<input type="search" placeholder="Search officers…" value={filters.name} onChange={e => changeFilter("name", e.target.value)} /></label><label>Officer role<select value={filters.role} onChange={e => changeFilter("role", e.target.value)}><option value="All">All officer roles</option>{Object.entries(Core.roles).map(([key, value]) => <option key={key} value={key}>{key} · {value}</option>)}</select></label><label>Training location<select value={filters.location} onChange={e => changeFilter("location", e.target.value)}>{["All", "Bangkok", "San Diego"].map(value => <option key={value}>{value}</option>)}</select></label><label>Registration status<select value={filters.status} onChange={e => changeFilter("status", e.target.value)}>{["All", ...Object.keys(STATUS_CLASS)].map(value => <option key={value}>{value}</option>)}</select></label><label>Chapter order<select value={filters.sort} onChange={e => changeFilter("sort", e.target.value)}><option value="coverage-desc">Coverage: high to low</option><option value="coverage-asc">Coverage: low to high</option><option value="name">Chapter name</option></select></label><button className="btn" onClick={() => setFilters(DEFAULT_FILTERS)}>Reset</button></div>
+      <div style={{ maxWidth: 430 }}><label className="muted" htmlFor="ypo-report-view">Report / historical snapshot</label><select id="ypo-report-view" style={{ marginTop: 6 }} value={report} onChange={e => { const id = e.target.value; setReport(id); changeFilter("location", snapshots.find(s => s.id === id)?.location || "All"); }}><option value="current">Current combined report</option>{[...snapshots].reverse().map(s => <option key={s.id} value={s.id}>{s.location} · {s.date} · {s.filename}</option>)}</select></div>
       <nav className="tabs" role="tablist" aria-label="Dashboard views">{["Core & non-core officers", "Regional officers", "Role breakdown", "Registration details", "Roster check"].map((label, i) => <button key={label} role="tab" aria-selected={tab === i} className={`tab ${tab === i ? "active" : ""}`} onClick={() => setTab(i)}>0{i + 1} &nbsp; {label}</button>)}</nav>
       <section className="panel" aria-live="polite">{tab === 0 ? renderCombined() : tab === 1 ? renderRegional() : tab === 2 ? renderRoles() : tab === 3 ? renderDetails() : renderRosterCheck()}</section>
-      <details className="audit"><summary><b>Data quality & weekly changes</b> <span className="muted">· {flagged.length} flagged matching records</span></summary><p className="muted">Network Officer registrations, including Karin Troy, are excluded from reporting. A manually excluded officer is omitted from report views. Regional appointments do not establish a chapter appointment. Repeated session labels within a row are displayed once. Email and contact-address columns are excluded from saved and exported dashboard data.</p>{selected.map(s => { const prior = previousSnapshot(s, snapshots), delta = prior ? Core.reportingDiff(prior.records, s.records) : null; return <div className="notice" key={s.id}><b>{s.location} · {s.date}</b> — {s.filename}<br />{snapshotCoverage(s)}/{TOTAL_APPLICABLE} applicable core chapter roles registered ({percentage(snapshotCoverage(s), TOTAL_APPLICABLE)}).<br />{s.sourceRows} source rows → {Core.reportRecords(s.records).length} included records; {s.records.filter(r => !Core.isIncluded(r)).length} Network Officers excluded; {s.duplicates} exact duplicate rows suppressed.<br />{delta ? `Compared with ${prior.date}: ${delta.added.length} new, ${delta.changed.length} changed, ${delta.missing.length} absent from latest report. Coverage change: ${snapshotCoverage(s) - snapshotCoverage(prior)} role slots. Missing records are not assumed cancelled.` : "Initial baseline; no earlier snapshot for comparison."}</div>; })}
-        {flagged.map((r, i) => <div className="person" key={`${r.id}-${i}`}><button className="link" onClick={() => openRecords([r], "Verification details")}>{r.name}</button> · {r.chapter}<br />{r.reviewFlag || r.issues.join("; ")}</div>)}
-        <p className="muted">The core requirement is 135 roles: CC, LO, ALO and FO for every chapter, MO for YPO chapters, and MEO for Gold chapters. Other MEO/MO appointments are valid non-core roles. Isabela remains registered non-core MEO. Nuha is already registered in the 23 November file as Dual Role Officer; her chapter MO and regional FO appointments share that event registration. Tala and Jose remain flagged for review.</p>
+      <details className="audit"><summary><b>Data quality & weekly changes</b> <span className="muted">· {flagged.length} flagged matching records</span></summary><p className="muted">Network, Community and manually excluded registrations remain available in Registration Details. They are excluded from reporting totals. Regional appointments do not establish a chapter appointment. Repeated session labels within a row are displayed once. Email and contact-address columns are excluded. The 30 November Bangkok export supplies admission items; earlier optional sessions are marked historical. San Diego supplies no session field.</p>{selected.map(s => { const prior = previousSnapshot(s, snapshots), delta = prior ? Core.reportingDiff(prior.records, s.records) : null; return <div className="notice" key={s.id}><b>{s.location} · {s.date}</b> — {s.filename}<br />{snapshotCoverage(s)}/{TOTAL_APPLICABLE} applicable core chapter roles registered ({percentage(snapshotCoverage(s), TOTAL_APPLICABLE)}).<br />{s.sourceRows} source rows → {Core.reportRecords(s.records).length} included records; {s.records.filter(r => !Core.isIncluded(r)).length} source records excluded from reporting; {s.duplicates} exact duplicate rows suppressed.<br />{delta ? `Compared with ${prior.date}: ${delta.added.length} new, ${delta.changed.length} changed, ${delta.missing.length} absent from latest report. Coverage change: ${snapshotCoverage(s) - snapshotCoverage(prior)} role slots. Missing records are not assumed cancelled.` : "Initial baseline; no earlier snapshot for comparison."}{delta && <><br /><button className="link" onClick={() => setModal({ kind: "comparison", title: `${s.location}: ${prior.date} → ${s.date}`, delta })}>Compare records</button></>}</div>; })}
+        {possibleMoves.length > 0 && <div className="notice"><b>Possible location changes</b><p>These bookings were absent at the original location and appear at the other location. A transfer has yet to be confirmed.</p>{possibleMoves.map(({ before, after }) => <div key={after.id}><button className="link" onClick={() => openRecords([before, after], "Possible location change")}>{after.name}</button> · {before.location} → {after.location} · {after.type}</div>)}</div>}
+        {flagged.map((r, i) => <div className="person" key={`${r.id}-${i}`}><button className="link" onClick={() => openRecords([r], "Verification details")}>{r.name}</button> · {r.chapter}<br />{[r.reviewFlag, ...r.issues].filter(Boolean).join("; ")}</div>)}
+        <p className="muted">The core requirement is 135 roles: CC, LO, ALO and FO for every chapter, MO for YPO chapters, and MEO for Gold chapters. Other MEO/MO appointments are valid non-core roles. Isabela Ududec and Firoz Kachwala are optional non-core MEOs in the Bangkok snapshot. Nuha Abujaber’s chapter MO and regional FO appointments share one Bangkok booking. The 30 November Bangkok file confirms Jose Amorim’s Oman Chair registration; Tala Alsahsah’s Saudi MO roster discrepancy remains open.</p>
       </details>
     </main><footer>YPO MENA · GLC 2027 Registration Dashboard<br />Registration does not establish training attendance. History is saved in this browser; export a backup after each weekly update.</footer>
     <dialog ref={dialogRef} onCancel={() => setModal(null)} onClose={() => setModal(null)}><button className="close" aria-label="Close" onClick={() => setModal(null)}>×</button><h2>{modal?.title}</h2>
